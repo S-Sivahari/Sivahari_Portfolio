@@ -1,10 +1,9 @@
 import { FloatingParticles } from './components/FloatingParticles';
 import { Navbar } from './components/Navbar';
-import { Github, Linkedin, Instagram, Mail, FileDown, Copy, Check, ExternalLink, Code2, Layout, Database, Brain, Wrench, BookOpen, Trophy, Laptop, Sparkles, Heart, Twitter } from 'lucide-react';
+import { Github, Linkedin, Instagram, Mail, FileDown, Copy, Check, ExternalLink, Code2, Layout, Database, Brain, Wrench, BookOpen, Trophy, Laptop, Sparkles, Heart, Twitter, Phone } from 'lucide-react';
 import SynthoCADImg from '@/pics/synthocad.png';
 import PollingImg from '@/pics/polling.png';
 import FlowImg from '@/pics/flow.png';
-import SentinelAIImg from '@/pics/sentinel-ai.png';
 import { Button } from './components/ui/button';
 import { Card } from './components/ui/card';
 import { Input } from './components/ui/input';
@@ -24,61 +23,71 @@ export default function App() {
     {
       title: 'Programming Languages',
       icon: Code2,
-      skills: ['C++', 'Java', 'Python', 'JavaScript', 'TypeScript'],
+      skills: ['Java', 'Python', 'SQL'],
     },
     {
-      title: 'Frontend Development & Design',
+      title: 'Frontend Development',
       icon: Layout,
-      skills: ['HTML', 'CSS', 'React.js', 'Next.js', 'Canva', 'Figma'],
+      skills: ['React.js', 'Next.js', 'Three.js', 'Tailwind CSS', 'HTML', 'CSS'],
     },
     {
       title: 'Backend Development',
       icon: Database,
-      skills: ['Node.js', 'Express.js', 'Flask', 'REST APIs', 'FastAPI'],
+      skills: ['Node.js', 'Express.js', 'FastAPI', 'Flask', 'REST APIs', 'WebSockets'],
     },
     {
       title: 'Database Management',
       icon: Database,
-      skills: ['MySQL', 'PostgreSQL', 'MongoDB'],
-    },
-    {
-      title: 'DevOps & Cloud',
-      icon: Wrench,
-      skills: ['Docker', 'Google Cloud Platform', 'CI/CD', 'Git', 'GitHub'],
+      skills: ['PostgreSQL', 'MySQL', 'MongoDB'],
     },
     {
       title: 'AI/ML',
       icon: Brain,
-      skills: ['PyTorch', 'Scikit-learn', 'OpenCV', 'Pandas', 'NumPy', 'RAG'],
+      skills: ['RAG', 'Sentence Transformers', 'YOLOv8', 'OpenCV', 'Pandas', 'NumPy'],
+    },
+    {
+      title: 'Cloud & DevOps',
+      icon: Wrench,
+      skills: ['Docker', 'Google Cloud Platform', 'Cloud Run', 'Cloud Build', 'CI/CD', 'Git', 'GitHub'],
+    },
+    {
+      title: 'CS Fundamentals',
+      icon: BookOpen,
+      skills: ['Data Structures & Algorithms', 'OOP', 'DBMS', 'Operating Systems', 'Computer Networks'],
     },
   ];
 
   const projects = [
     {
+      title: 'T.R.A.C.E - ANPR Command Center',
+      year: '2026',
+      description: 'Offline-capable ANPR command center built for Smart India Hackathon 2026 that streams camera events through an async event bus into a confidence gate, fuzzy plate re-identification and blacklist checks. Flags physically impossible sightings (over 150 km/h between cameras) as critical alerts, with live WebSocket dashboards, alert acknowledgement with audit records and pytest test coverage.',
+      tech: ['React', 'TypeScript', 'FastAPI', 'WebSockets', 'MySQL', 'pytest'],
+      github: 'https://github.com/S-Sivahari/T.R.A.C.E',
+      image: 'none',
+      gradient: 'from-purple-700 via-fuchsia-700 to-pink-600',
+    },
+    {
       title: 'PollFlow - Secure College Polling System',
-      description: 'Secure polling platform with role-based access control across student, staff, and administrator tiers, featuring automated poll scheduling and real-time result analytics. Deployed to production, serving 1,000+ students and 25 staff across 15 campus sections.',
-      tech: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Google OAuth'],
+      year: 'Aug 2025',
+      description: 'Polling platform with role-based access control for students, staff and administrators, featuring Google OAuth sign-in, automated poll scheduling and real-time analytics on Supabase PostgreSQL. Deployed to production, serving 1,000+ students and 25 staff across 15 campus sections.',
+      tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Google OAuth'],
       github: 'https://github.com/S-Sivahari/CIT_Polling_System',
       image: PollingImg,
     },
     {
-      title: 'SENTINEL-AI - Real-Time Perimeter Threat Detection',
-      description: 'Real-time perimeter threat detection system with multi-zone intrusion detection, object tracking, and tripwire crossing across image, video, webcam, and URL inputs. Achieved 84% mAP50 accuracy across YOLOv8 models, integrating ByteTrack for persistent live multi-object tracking.',
-      tech: ['Python', 'Flask', 'YOLOv8', 'ByteTrack', 'OpenCV', 'Docker'],
-      github: 'https://github.com/S-Sivahari/SENTINEL-AI',
-      image: SentinelAIImg,
-    },
-    {
       title: 'F.L.O.W - IC Layout Workflow Management System',
-      description: 'MERN workflow platform replacing spreadsheet-based tracking for analog IC layout teams, with three-role access control (Admin/Manager/Engineer) and a six-stage approval pipeline logging every transition to an audit trail. Features an interactive dependency graph computing the project critical path via DFS with cycle detection, plus a Socket.IO layer delivering live dashboard updates.',
-      tech: ['Node.js', 'Express', 'React', 'MongoDB', 'Socket.IO', 'Google OAuth'],
+      year: 'May 2026',
+      description: 'MERN platform replacing spreadsheet tracking for analog IC layout teams, with three-role access control and a six-stage approval pipeline that logs every transition to an audit trail. Models task dependencies as a DAG, rejecting cyclic links with DFS cycle detection and computing the critical path over topological order, with live Socket.IO dashboard updates.',
+      tech: ['Node.js', 'Express', 'React', 'MongoDB', 'Socket.IO'],
       github: 'https://github.com/S-Sivahari/F.L.O.W.git',
       image: FlowImg,
     },
     {
-      title: 'SynthoCAD - AI-Assisted CAD Workspace',
-      description: 'AI-assisted CAD workspace transforming natural-language prompts into editable parametric models and STEP exports, orchestrating a self-repairing generation pipeline with iterative validation. Engineered RAG over 300+ CAD templates using ChromaDB and sentence-transformers, plus a Three.js 3D workspace for live STEP preview and in-place editing.',
-      tech: ['Python', 'Flask', 'Gemini', 'ChromaDB', 'Three.js'],
+      title: 'SynthoCAD - AI CAD Workspace',
+      year: 'Jan – Mar 2026',
+      description: 'AI CAD workspace that turns natural-language prompts into editable parametric CAD models and STEP exports. A self-repairing generation loop runs generated CAD code in a sandbox and feeds execution errors back to the model until the output validates, grounded with RAG over 300+ CAD templates and a Three.js 3D workspace for live STEP preview and in-place editing.',
+      tech: ['Python', 'Flask', 'Gemini', 'ChromaDB', 'Sentence Transformers', 'Three.js'],
       github: 'https://github.com/S-Sivahari/SynthoCAD',
       image: SynthoCADImg,
     },
@@ -132,11 +141,11 @@ export default function App() {
     {
       platform: 'LeetCode',
       username: 'Sivahari_S',
-      rating: '1865',
-      rank: 'Top 6.13%',
-      problemsSolved: '720+',
-      maxRating: '1865',
-      bestRank: 'Knight · Top 6.13%',
+      rating: '1904',
+      rank: 'Top 4.54%',
+      problemsSolved: '730+',
+      maxRating: '1904',
+      bestRank: 'Knight · Top 4.54%',
       url: 'https://leetcode.com/u/Sivahari_S/',
       color: 'from-orange-400/70 to-yellow-400/70',
       bgGradient: 'from-orange-500/5 via-yellow-500/3 to-orange-500/5',
@@ -175,21 +184,22 @@ export default function App() {
       title: 'Software & DevOps Intern',
       company: 'Epical Layouts',
       period: 'May 2026 – Jul 2026',
-      description: 'Collaborated within a team of 6 to architect and ship a production grade HR management platform for 50+ users using React, Node.js, TypeScript, and MongoDB Atlas, automating payroll, leave, timesheets, and analytics deployed on Google Cloud Run via a Dockerized Cloud Build CI/CD pipeline.',
+      description: 'Built features for a production HR management platform used by 50+ employees (React, Node.js, TypeScript, MongoDB Atlas) in a 7-member team, automating payroll, leave approvals and timesheets.',
       highlights: [
-        'Automated builds and releases on every commit via a Dockerized Cloud Build CI/CD pipeline',
-        'Re-architected two independent services into a unified deployment to eliminate cross-origin overhead',
-        'Hardened the system with Google OAuth, JWT authentication, and CSRF protection',
+        'Set up a Dockerized Cloud Build CI/CD pipeline that deploys to Google Cloud Run on every commit',
+        'Merged the React frontend and Express API into one Cloud Run service on a single origin, removing CORS preflights',
+        'Enabled httpOnly-cookie JWT sessions with CSRF tokens and Google OAuth',
       ],
     },
     {
       title: 'AI Engineer Intern',
       company: 'L2M Labs',
       period: 'Jan 2026 – Mar 2026',
-      description: 'Architected SynthoCAD, an AI-assisted CAD workspace leveraging Python, Flask, and Gemini to transform natural-language prompts into editable parametric models and STEP exports, orchestrating a self-repairing generation pipeline with iterative validation and sandboxed execution on failure.',
+      description: 'Built SynthoCAD, an AI CAD workspace (Python, Flask, Gemini) that turns natural-language prompts into editable parametric CAD models and STEP exports.',
       highlights: [
-        'Engineered RAG over 300+ CAD templates using ChromaDB and sentence-transformers to ground model generation in real components',
-        'Developed a Three.js 3D workspace enabling live STEP preview, spatial inspection, and in-place editing',
+        'Designed a self-repairing generation loop: generated CAD code runs in a sandbox, and execution errors are fed back to the model until the output validates',
+        'Grounded generation with RAG over 300+ CAD templates (ChromaDB, Sentence Transformers)',
+        'Built a Three.js 3D workspace for live STEP preview and in-place editing',
       ],
     },
   ];
@@ -211,10 +221,19 @@ export default function App() {
       year: 'May 2026',
     },
     {
-      title: 'Smart India Hackathon 2025 - Top 50 Team',
-      organization: 'Internal selection round',
-      year: 'Nov 2025',
+      title: 'Speaker, World Quality Month',
+      organization: 'Delivered a session on AI automation and its industrial uses to 100+ students',
+      year: 'Volunteering',
     },
+  ];
+
+  const certifications = [
+    { title: 'CCNA 1: Introduction to Networks', issuer: 'Cisco' },
+    { title: 'Data Analytics Professional Certificate', issuer: 'Google' },
+    { title: 'MongoDB Essentials', issuer: 'MongoDB' },
+    { title: 'Data Science (Foundation Level)', issuer: 'IIT Madras' },
+    { title: 'Data Analysis using Python', issuer: 'NPTEL' },
+    { title: 'Introduction to IoT', issuer: 'NPTEL' },
   ];
 
   const socialLinks = [
@@ -229,6 +248,12 @@ export default function App() {
       url: 'https://github.com/S-Sivahari',
       icon: Github,
       color: 'hover:border-purple-400/50',
+    },
+    {
+      name: 'LeetCode',
+      url: 'https://leetcode.com/u/Sivahari_S/',
+      icon: Code2,
+      color: 'hover:border-orange-400/50',
     },
     {
       name: 'Instagram',
@@ -262,7 +287,7 @@ export default function App() {
                 Sivahari S
               </h1>
               <p className="text-sm sm:text-base text-white max-w-2xl leading-relaxed">
-                Competitive programmer and aspiring data analyst passionate about building meaningful digital solutions.
+                CSE undergrad, software engineer and competitive programmer building full-stack, AI and cloud systems that ship to real users.
               </p>
             </div>
 
@@ -308,7 +333,7 @@ export default function App() {
                 )}
               </button>
               <a
-                href="https://drive.google.com/file/d/1YYBXvbToGxZhfzWvl-z92KViEt66RT_i/view?usp=sharing"
+                href="/Sivahari_S_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center gap-2 px-5 sm:px-7 py-2.5 sm:py-3 rounded-lg bg-gradient-to-r from-purple-600/20 to-pink-600/20 border border-purple-500/50 hover:border-purple-400 hover:from-purple-600/30 hover:to-pink-600/30 hover:shadow-[0_0_20px_rgba(168,85,247,0.4)] transition-all duration-300 hover:scale-105 text-sm sm:text-base text-white"
@@ -332,7 +357,7 @@ export default function App() {
                     <h4 className="text-base sm:text-lg text-white font-medium group-hover:text-purple-300 transition-colors duration-300">Competitive Programming</h4>
                   </div>
                   <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
-                    Breaking down complex algorithmic problems and practicing consistently on LeetCode and CodeChef.
+                    Breaking down complex algorithmic problems and practicing consistently on LeetCode, CodeChef and Codeforces.
                   </p>
                 </div>
                 <div className="group relative bg-zinc-900/60 border border-white/10 backdrop-blur-sm rounded-xl p-5 sm:p-6 hover:border-pink-500/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.15)] hover:-translate-y-1 transition-all duration-300">
@@ -343,7 +368,7 @@ export default function App() {
                     <h4 className="text-base sm:text-lg text-white font-medium group-hover:text-pink-300 transition-colors duration-300">Full Stack Development</h4>
                   </div>
                   <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
-                    Building seamless web applications using Next.js, React, Node.js, and modern database technologies.
+                    Building and deploying web applications with React, Next.js, Node.js, FastAPI and Docker on Google Cloud.
                   </p>
                 </div>
                 <div className="group relative bg-zinc-900/60 border border-white/10 backdrop-blur-sm rounded-xl p-5 sm:p-6 hover:border-purple-500/50 hover:shadow-[0_0_20px_rgba(168,85,247,0.15)] hover:-translate-y-1 transition-all duration-300">
@@ -354,7 +379,7 @@ export default function App() {
                     <h4 className="text-base sm:text-lg text-white font-medium group-hover:text-purple-300 transition-colors duration-300">AI, ML & Data Science</h4>
                   </div>
                   <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
-                    Creating intelligent detection systems using Python, CNNs, and deep learning frameworks.
+                    Building AI products with RAG, LLMs and computer vision using Python, Gemini, YOLOv8 and OpenCV.
                   </p>
                 </div>
                 <div className="group relative bg-zinc-900/60 border border-white/10 backdrop-blur-sm rounded-xl p-5 sm:p-6 hover:border-pink-500/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.15)] hover:-translate-y-1 transition-all duration-300">
@@ -410,11 +435,14 @@ export default function App() {
                   </div>
                   
                   <div className="relative p-5 sm:p-6 flex flex-col flex-1">
-                    <h3 className="text-lg sm:text-xl mb-2.5 text-white font-semibold">{project.title}</h3>
+                    <h3 className="text-lg sm:text-xl mb-1 text-white font-semibold">{project.title}</h3>
+                    {project.year && (
+                      <p className="text-purple-400 text-xs font-medium mb-2.5">{project.year}</p>
+                    )}
                     <p className="text-gray-400 mb-4 text-sm leading-relaxed flex-1">
                       {project.description}
                     </p>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-2 pr-12">
                       {project.tech.map((tech, i) => (
                         <span
                           key={i}
@@ -556,6 +584,26 @@ export default function App() {
                         </p>
                       )}
                     </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <h3 className="text-2xl sm:text-3xl bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent mt-12 sm:mt-16 mb-6 sm:mb-8 text-center font-semibold">
+              Certifications
+            </h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {certifications.map((cert, index) => (
+                <div
+                  key={index}
+                  className="group flex items-center gap-4 bg-zinc-900/60 border border-white/10 backdrop-blur-sm rounded-xl p-4 hover:border-purple-400/50 hover:shadow-[0_0_20px_rgba(168,85,247,0.15)] hover:-translate-y-1 transition-all duration-300"
+                >
+                  <div className="flex-shrink-0 p-2 rounded-lg bg-purple-500/10 border border-purple-500/20 group-hover:bg-purple-500/20 transition-colors duration-300">
+                    <BookOpen className="w-5 h-5 text-purple-400" />
+                  </div>
+                  <div>
+                    <p className="text-white text-sm sm:text-base font-semibold leading-snug">{cert.title}</p>
+                    <p className="text-gray-400 text-xs sm:text-sm">{cert.issuer}</p>
                   </div>
                 </div>
               ))}
@@ -747,6 +795,17 @@ export default function App() {
                     )}
                   </button>
                 </div>
+              </div>
+
+              {/* Phone */}
+              <div className="mb-6 sm:mb-8 -mt-2 sm:-mt-4">
+                <a
+                  href="tel:+919489744458"
+                  className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 hover:border-purple-500/30 hover:shadow-[0_0_15px_rgba(168,85,247,0.15)] transition-all duration-300"
+                >
+                  <Phone className="w-5 h-5 text-purple-400" />
+                  <span className="text-white text-sm sm:text-base">+91 94897 44458</span>
+                </a>
               </div>
 
               {/* Social Links Grid - 2 Columns */}
