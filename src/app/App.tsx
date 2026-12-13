@@ -1,6 +1,6 @@
 import { FloatingParticles } from './components/FloatingParticles';
 import { Navbar } from './components/Navbar';
-import { Github, Linkedin, Instagram, Mail, FileDown, Copy, Check, ExternalLink, Code2, Layout, Database, Brain, Wrench, BookOpen, Trophy, Laptop, Sparkles, Heart, Twitter } from 'lucide-react';
+import { Github, Linkedin, Instagram, Mail, FileDown, Copy, Check, ExternalLink, Code2, Layout, Database, Brain, Wrench, BookOpen, Trophy, Laptop, Sparkles, Heart, Twitter, Phone } from 'lucide-react';
 import SynthoCADImg from '@/pics/synthocad.png';
 import PollingImg from '@/pics/polling.png';
 import FlowImg from '@/pics/flow.png';
@@ -60,6 +60,7 @@ export default function App() {
   const projects = [
     {
       title: 'T.R.A.C.E - ANPR Command Center',
+      year: '2026',
       description: 'Offline-capable ANPR command center built for Smart India Hackathon 2026 that streams camera events through an async event bus into a confidence gate, fuzzy plate re-identification and blacklist checks. Flags physically impossible sightings (over 150 km/h between cameras) as critical alerts, with live WebSocket dashboards, alert acknowledgement with audit records and pytest test coverage.',
       tech: ['React', 'TypeScript', 'FastAPI', 'WebSockets', 'MySQL', 'pytest'],
       github: 'https://github.com/S-Sivahari/T.R.A.C.E',
@@ -68,6 +69,7 @@ export default function App() {
     },
     {
       title: 'PollFlow - Secure College Polling System',
+      year: 'Aug 2025',
       description: 'Polling platform with role-based access control for students, staff and administrators, featuring Google OAuth sign-in, automated poll scheduling and real-time analytics on Supabase PostgreSQL. Deployed to production, serving 1,000+ students and 25 staff across 15 campus sections.',
       tech: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Supabase', 'Google OAuth'],
       github: 'https://github.com/S-Sivahari/CIT_Polling_System',
@@ -75,6 +77,7 @@ export default function App() {
     },
     {
       title: 'F.L.O.W - IC Layout Workflow Management System',
+      year: 'May 2026',
       description: 'MERN platform replacing spreadsheet tracking for analog IC layout teams, with three-role access control and a six-stage approval pipeline that logs every transition to an audit trail. Models task dependencies as a DAG, rejecting cyclic links with DFS cycle detection and computing the critical path over topological order, with live Socket.IO dashboard updates.',
       tech: ['Node.js', 'Express', 'React', 'MongoDB', 'Socket.IO'],
       github: 'https://github.com/S-Sivahari/F.L.O.W.git',
@@ -82,6 +85,7 @@ export default function App() {
     },
     {
       title: 'SynthoCAD - AI CAD Workspace',
+      year: 'Jan – Mar 2026',
       description: 'AI CAD workspace that turns natural-language prompts into editable parametric CAD models and STEP exports. A self-repairing generation loop runs generated CAD code in a sandbox and feeds execution errors back to the model until the output validates, grounded with RAG over 300+ CAD templates and a Three.js 3D workspace for live STEP preview and in-place editing.',
       tech: ['Python', 'Flask', 'Gemini', 'ChromaDB', 'Sentence Transformers', 'Three.js'],
       github: 'https://github.com/S-Sivahari/SynthoCAD',
@@ -246,6 +250,12 @@ export default function App() {
       color: 'hover:border-purple-400/50',
     },
     {
+      name: 'LeetCode',
+      url: 'https://leetcode.com/u/Sivahari_S/',
+      icon: Code2,
+      color: 'hover:border-orange-400/50',
+    },
+    {
       name: 'Instagram',
       url: 'https://www.instagram.com/siva_since07/',
       icon: Instagram,
@@ -347,7 +357,7 @@ export default function App() {
                     <h4 className="text-base sm:text-lg text-white font-medium group-hover:text-purple-300 transition-colors duration-300">Competitive Programming</h4>
                   </div>
                   <p className="text-gray-400 text-xs sm:text-sm leading-relaxed">
-                    Breaking down complex algorithmic problems and practicing consistently on LeetCode and CodeChef.
+                    Breaking down complex algorithmic problems and practicing consistently on LeetCode, CodeChef and Codeforces.
                   </p>
                 </div>
                 <div className="group relative bg-zinc-900/60 border border-white/10 backdrop-blur-sm rounded-xl p-5 sm:p-6 hover:border-pink-500/50 hover:shadow-[0_0_20px_rgba(236,72,153,0.15)] hover:-translate-y-1 transition-all duration-300">
@@ -425,7 +435,10 @@ export default function App() {
                   </div>
                   
                   <div className="relative p-5 sm:p-6 flex flex-col flex-1">
-                    <h3 className="text-lg sm:text-xl mb-2.5 text-white font-semibold">{project.title}</h3>
+                    <h3 className="text-lg sm:text-xl mb-1 text-white font-semibold">{project.title}</h3>
+                    {project.year && (
+                      <p className="text-purple-400 text-xs font-medium mb-2.5">{project.year}</p>
+                    )}
                     <p className="text-gray-400 mb-4 text-sm leading-relaxed flex-1">
                       {project.description}
                     </p>
@@ -782,6 +795,17 @@ export default function App() {
                     )}
                   </button>
                 </div>
+              </div>
+
+              {/* Phone */}
+              <div className="mb-6 sm:mb-8 -mt-2 sm:-mt-4">
+                <a
+                  href="tel:+919489744458"
+                  className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-xl p-4 hover:bg-white/10 hover:border-purple-500/30 hover:shadow-[0_0_15px_rgba(168,85,247,0.15)] transition-all duration-300"
+                >
+                  <Phone className="w-5 h-5 text-purple-400" />
+                  <span className="text-white text-sm sm:text-base">+91 94897 44458</span>
+                </a>
               </div>
 
               {/* Social Links Grid - 2 Columns */}
